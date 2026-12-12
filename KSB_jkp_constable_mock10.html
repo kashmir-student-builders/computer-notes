@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JKP Constable Mock Test 10</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1c2333;--mut:#6b7488;--pri:#1d4ed8;--pri2:#e8efff;--ok:#16a34a;--bad:#dc2626;--warn:#f59e0b;--bd:#e3e8f2;--mark:#7c3aed}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:16px}
+h1{margin:0 0 4px;font-size:1.6rem}h2{margin:0 0 12px;font-size:1.15rem}
+.mut{color:var(--mut);font-size:.9rem}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--bd);background:#fff;padding:10px 16px;color:var(--ink)}
+button.pri{background:var(--pri);color:#fff;border-color:var(--pri);font-weight:600}
+button.mark{background:var(--mark);color:#fff;border-color:var(--mark)}
+button.danger{background:var(--bad);color:#fff;border-color:var(--bad);font-weight:600}
+button:disabled{opacity:.5;cursor:not-allowed}
+input[type=text]{font:inherit;padding:11px 12px;border:1px solid var(--bd);border-radius:10px;width:100%;max-width:340px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:left}
+th{background:#f0f3fa;font-weight:600}
+.hide{display:none!important}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+/* test */
+#bar{position:sticky;top:0;z-index:5;background:#0f1b3d;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#timer{font-variant-numeric:tabular-nums;font-size:1.3rem;font-weight:700;background:#1d2b57;padding:4px 14px;border-radius:8px}
+#timer.low{background:var(--bad)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab{padding:7px 12px;font-size:.88rem;border-radius:999px}
+.tab.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.tlayout{display:grid;grid-template-columns:1fr 290px;gap:16px}
+@media(max-width:850px){.tlayout{grid-template-columns:1fr}}
+.badge{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:999px;background:var(--pri2);color:var(--pri);margin-right:6px}
+.passage{background:#f7f8fc;border-left:4px solid var(--pri);padding:10px 12px;margin:10px 0;border-radius:6px;font-size:.95rem}
+.qtext{font-size:1.08rem;margin:10px 0 14px;white-space:pre-line}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--bd);border-radius:10px;padding:11px 12px;margin-bottom:9px;cursor:pointer;background:#fff;width:100%;text-align:left}
+.opt:hover{background:#f7f9ff}
+.opt.sel{border-color:var(--pri);background:var(--pri2)}
+.opt b{min-width:22px}
+.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.pb{padding:8px 0;text-align:center;border-radius:8px;font-size:.88rem;border:1px solid var(--bd);background:#fff;position:relative}
+.pb.cur{outline:2px solid var(--pri)}
+.pb.v{background:#fde8e8;border-color:#f5b5b5}
+.pb.a{background:#dcf5e3;border-color:#8fd5a4}
+.pb.m{background:#ede4ff;border-color:#b79af0}
+.pb.am{background:#ede4ff;border-color:#b79af0}
+.pb.am::after{content:"";position:absolute;right:3px;bottom:3px;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.leg{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.78rem;color:var(--mut);margin-top:12px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-2px;border:1px solid var(--bd)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+/* result */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.stat{background:#f7f9ff;border:1px solid var(--bd);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.5rem}
+.rev{border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px;background:#fff}
+.rev.c{border-left:5px solid var(--ok)}.rev.w{border-left:5px solid var(--bad)}.rev.u{border-left:5px solid var(--warn)}
+.ro{padding:6px 10px;border-radius:8px;margin:4px 0;border:1px solid var(--bd)}
+.ro.good{background:#dcf5e3;border-color:#8fd5a4}.ro.mine{background:#fde8e8;border-color:#f5b5b5}
+.exp{font-size:.9rem;color:var(--mut);margin-top:8px}
+/* leaderboard */
+.lbrow{display:grid;grid-template-columns:44px 1fr 80px 90px;gap:8px;align-items:center;padding:9px 10px;border-bottom:1px solid var(--bd)}
+.lbrow.me{background:#fff7d6;border-radius:8px}
+.rk{width:30px;height:30px;border-radius:50%;background:#eef1f8;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem}
+.rk.r1{background:#facc15}.rk.r2{background:#d1d5db}.rk.r3{background:#f0b27a}
+.hbar{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;margin:8px 0;font-size:.92rem}
+.hb-t{background:#eef1f8;border-radius:999px;height:16px;overflow:hidden}
+.hb-f{height:100%;background:var(--pri);border-radius:999px;transition:width .6s}
+.note{font-size:.85rem;padding:8px 12px;border-radius:8px;background:#f0f3fa;margin:8px 0}
+.small{font-size:.82rem}
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+<div id="home" class="wrap">
+  <div class="card">
+    <h1>JKP Constable Mock Test 10 <span id="mockTag" class="badge"></span></h1>
+    <div class="mut">JKSSB Constable (Executive / Armed / IRP / SDRF) pattern and weightage: about half one-liners with small trap concepts, the rest four-statement and pair-matching questions, with chronology-based history. Original practice questions.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Exam pattern</h2>
+      <table id="patTable"></table>
+      <p class="mut small" style="margin-bottom:0">100 questions &bull; 100 marks &bull; 100 minutes &bull; +1 for correct &bull; &minus;0.25 for wrong &bull; English only</p>
+    </div>
+    <div class="card">
+      <h2>Question types in this mock</h2>
+      <table id="typeTable"></table>
+      <p class="mut small" style="margin-bottom:0">Options are shuffled every attempt.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Start the test</h2>
+    <p class="mut">Enter your name as you want it on the leaderboard (max 30 characters).</p>
+    <input type="text" id="nm" maxlength="30" placeholder="Your name" autocomplete="off">
+    <div class="actions"><button class="pri" id="startBtn">Start test</button></div>
+    <p class="mut small">Your score is posted to the live leaderboard when you submit. One scored attempt per device.</p>
+  </div>
+
+  <div class="card">
+    <h2>Live leaderboard</h2>
+    <div id="homeLB"><div class="mut">Loading&hellip;</div></div>
+  </div>
+</div>
+
+<!-- TEST -->
+<div id="test" class="hide">
+  <div id="bar">
+    <div><b id="who"></b><div class="small" id="secName" style="opacity:.8"></div></div>
+    <div id="timer">02:00:00</div>
+    <button class="danger" id="submitTop">Submit</button>
+  </div>
+  <div class="wrap">
+    <div class="tabs" id="tabs"></div>
+    <div class="tlayout">
+      <div class="card">
+        <div id="qhead"></div>
+        <div id="qpass" class="passage hide"></div>
+        <div class="qtext" id="qtext"></div>
+        <div id="opts"></div>
+        <div class="actions">
+          <button id="prev">&larr; Previous</button>
+          <button class="pri" id="saveNext">Save &amp; Next</button>
+          <button class="mark" id="markNext">Mark for review &amp; Next</button>
+          <button id="clear">Clear response</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2 style="font-size:1rem">Question palette</h2>
+        <div class="pal" id="pal"></div>
+        <div class="leg">
+          <span><i style="background:#fff"></i>Not visited</span>
+          <span><i style="background:#fde8e8"></i>Not answered</span>
+          <span><i style="background:#dcf5e3"></i>Answered</span>
+          <span><i style="background:#ede4ff"></i>Marked</span>
+        </div>
+        <div class="mut small" id="counts" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="result" class="wrap hide">
+  <div class="card">
+    <h1>Result</h1>
+    <div class="mut" id="resWho"></div>
+    <div class="stats" id="stats" style="margin-top:14px"></div>
+  </div>
+  <div class="card"><h2>Section-wise performance</h2><table id="secTable"></table></div>
+  <div class="card">
+    <h2>Leaderboard</h2>
+    <div id="submitNote" class="note">Posting your score&hellip;</div>
+    <div id="resLB"></div>
+    <div class="actions"><button id="refreshLB">Refresh leaderboard</button></div>
+  </div>
+  <div class="card">
+    <h2>Answer review</h2>
+    <div class="tabs" id="revTabs"></div>
+    <div id="revList"></div>
+  </div>
+  <div class="actions" style="margin-bottom:30px"><button class="pri" onclick="location.reload()">Back to start</button></div>
+</div>
+
+<script>
+/* ===================== CONFIG ===================== */
+var LB_URL  = "https://script.google.com/macros/s/AKfycbzdBqpK2f0IxrAb62sSu613R0LTI0SbHxjl2gXPV71u3nudQHw-Hg2qM6I7zCowDZTrdw/exec";
+var MOCK_ID = "Mock10";      // each mock id gets its own tab in your sheet (change for the next mock: Mock2, Mock3 ...)
+var MAX_MARKS = 100;
+var NEG = 0.25;
+var DURATION = 100 * 60; // seconds
+
+/* ===================== QUESTION DATA ===================== */
+var SECTIONS = [
+  {id:"eng", name:"General English", short:"English"},
+  {id:"gki", name:"GK & Current Affairs (India)", short:"GK India"},
+  {id:"gkj", name:"GK with reference to J&K", short:"GK J&K"},
+  {id:"nr",  name:"Numerical & Reasoning Ability", short:"Num & Reasoning"},
+  {id:"comp",name:"Basic Concepts of Computers", short:"Computers"}
+];
+var TYPE_LABEL = {one:"One-liner", stmt:"Multi-statement", match:"Match the following", order:"Chronological order", gram:"Grammar rule", jumble:"Jumbled sentences", cube:"Cube & dice", puz:"Puzzle (multi-statement)", form:"Formula output", calc:"Numerical problem", series:"Series / logic", pass:"Passage-based", app:"Situation-based", pair:"Pair-matching"};
+
+function Q(sec,type,chap,text,opts,ans,exp,pass){return {sec:sec,type:type,chap:chap,text:text,opts:opts,ans:ans,exp:exp||"",pass:pass||""};}
+var S12 = ["Only statement 1 is correct","Only statement 2 is correct","Both statements are correct","Neither statement is correct"];
+
+var SEED=17;function rnd(){SEED=(SEED*9301+49297)%233280;return SEED/233280;}
+var WORDS=["zero","one","two","three","four","five","six"];
+function setStr(s,n){if(s.length==0)return "None of the above";if(s.length==n)return "All of the above";if(s.length==1)return s[0]+" only";if(s.length==2)return s[0]+" and "+s[1]+" only";return s.slice(0,-1).join(", ")+" and "+s[s.length-1]+" only";}
+function cntLabel(k,n){if(k==0)return "None of the pairs";if(k==n)return "All "+WORDS[n]+" pairs";if(k==1)return "Only one pair";return "Only "+WORDS[k]+" pairs";}
+function X(sec,type,chap,kind,head,items,exp,style){
+ var n=items.length,truth=[];items.forEach(function(it,i){if(it[1])truth.push(i+1);});
+ var h=head||(kind=="s"?"Consider the following statements:":kind=="p"?"Consider the following pairs:":"Consider the following sentences:");
+ var q=kind=="s"?"Which of the statements given above is/are correct?":kind=="g"?"Which of the sentences given above is/are grammatically correct?":(style=="count"?"How many of the pairs given above are correctly matched?":"Which of the pairs given above is/are correctly matched?");
+ var text=h+"\n"+items.map(function(it,i){return (i+1)+". "+it[0];}).join("\n")+"\n"+q;
+ var opts,ans;
+ if(style=="count"){var k=truth.length;var st=Math.max(0,Math.min(k-1,n-3));opts=[];for(var j=st;j<st+4;j++)opts.push(cntLabel(j,n));ans=k-st;}
+ else{var nb=[];for(var i=1;i<=n;i++){var s=[];for(var j=1;j<=n;j++){var inT=truth.indexOf(j)>=0;if(j==i)inT=!inT;if(inT)s.push(j);}nb.push(s);}
+  for(var i=nb.length-1;i>0;i--){var r=Math.floor(rnd()*(i+1));var t=nb[i];nb[i]=nb[r];nb[r]=t;}
+  opts=[setStr(truth,n)].concat(nb.slice(0,3).map(function(s){return setStr(s,n);}));ans=0;}
+ var e=exp+" Correct: "+(truth.length?truth.join(", "):"none")+".";
+ return Q(sec,type,chap,text,opts,ans,e);
+}
+function ORD(title,items){return title+"\n"+items.map(function(x,i){return (i+1)+". "+x;}).join("\n");}
+function JM(first,p,q,r,s,last){return "Rearrange the sentences P, Q, R and S between sentences 1 and 6 to form a coherent paragraph:\n1. "+first+"\nP. "+p+"\nQ. "+q+"\nR. "+r+"\nS. "+s+"\n6. "+last;}
+
+var DATA = [
+Q("eng","one","Synonyms","Choose the word closest in meaning to: OBDURATE",["Obedient","Obvious","Obsolete","Stubborn"],3,"Obdurate means stubbornly refusing to change one's opinion. Obedient and obsolete are look-alike traps."),
+Q("eng","one","Antonyms","Choose the word opposite in meaning to: MUNDANE",["Exciting","Routine","Worldly","Dull"],0,"Mundane means dull and ordinary, so its opposite is exciting. Worldly is nearly a synonym."),
+Q("eng","one","Idioms","The idiom 'a sword of Damocles' means:",["An ever-present threat","A weapon of great power","A gift with a hidden cost","A ceremonial honour"],0,"In the Greek story a sword hung by a single hair over Damocles' head; it stands for a constant danger hanging over a person."),
+Q("eng","one","One-word substitution","A person who remains unmoved by pleasure or pain is called:",["Cynic","Epicure","Sceptic","Stoic"],3,"A stoic accepts pleasure and pain without showing feeling. An epicure loves pleasure and a cynic distrusts human motives."),
+Q("eng","one","One-word substitution","A speech delivered without any preparation is called:",["Soliloquy","Oration","Monologue","Extempore"],3,"Extempore means spoken without preparation. A soliloquy is speaking one's thoughts aloud when alone."),
+Q("eng","one","Sentence correction","Choose the grammatically correct sentence:",["Neither of the two candidates was selected for the final round.","Neither of the two candidates were selected for the final round.","Neither of the two candidates have been selected for the final round.","Neither of the two candidate was selected for the final round."],0,"'Neither' is singular and takes a singular verb; 'candidates' must stay plural after 'of the two'."),
+Q("eng","one","Error spotting","Find the part with an error: Hardly had he reached the station (A) / when the train (B) / has left (C) / without him. (D)",["has left","Hardly had he reached the station","when the train","without him"],0,"'Hardly had ... when' takes the simple past in the second clause, so 'has left' must be 'left'."),
+Q("eng","one","Narration","He said to me, \"Where are you going?\" The correct indirect speech is:",["He asked me where was I going.","He told me where I am going.","He asked me where am I going.","He asked me where I was going."],3,"A wh-question becomes a statement in reported speech: normal word order and a backshifted tense, with 'asked'."),
+Q("eng","one","Voice","Change to the passive voice: She is writing a letter.",["A letter is being written by her.","A letter is written by her.","A letter was being written by her.","A letter has been written by her."],0,"Present continuous active becomes 'is/are + being + past participle' in the passive."),
+Q("eng","one","Prepositions","Fill in the blanks: He was accused ___ theft but was later acquitted ___ the charge.",["with; of","for; from","of; from","of; of"],3,"Both 'accused of' and 'acquitted of' take the preposition 'of'."),
+Q("eng","one","Spelling","Choose the correctly spelt word:",["Occurrence","Occurence","Ocurrence","Occurance"],0,"Occurrence has double c and double r."),
+Q("eng","one","Spelling","Choose the INCORRECTLY spelt word:",["Rhythm","Privilege","Necessary","Fourty"],3,"The correct spelling is 'forty'; there is no u."),
+Q("eng","one","Confused words","The minister's speech had a profound ___ on the audience.",["effect","affect","effects","affects"],0,"'Effect' is the noun meaning result; 'affect' is normally a verb. The article 'a' needs a singular noun."),
+Q("eng","one","Subjunctive","The committee insisted that he ___ the meeting in person.",["attends","attended","would attend","attend"],3,"After verbs like insist, demand, suggest, a that-clause takes the bare infinitive (subjunctive): 'he attend'."),
+Q("eng","one","Conditionals","If I ___ in your place yesterday, I would have apologised at once.",["were","am","would be","had been"],3,"A past unreal condition needs the past perfect in the if-clause: 'had been'. 'Were' is a trap for present unreal conditions."),
+Q("eng","one","Idioms","To 'throw down the gauntlet' means to:",["Issue a challenge","Surrender","Make a peace offer","Accept defeat"],0,"A knight threw down his gauntlet (glove) to challenge an opponent to a fight."),
+Q("eng","one","Foreign phrases","The Latin phrase 'bona fide' means:",["Genuine, in good faith","Fraudulent","Temporary","Legally binding"],0,"Bona fide means in good faith or genuine. Its opposite is mala fide."),
+Q("eng","one","Synonyms","Choose the word closest in meaning to: SPURIOUS",["Genuine","Spirited","Frugal","Counterfeit"],3,"Spurious means false or not authentic. Spirited is a sound-alike trap."),
+Q("eng","one","Antonyms","Choose the word opposite in meaning to: BENIGN",["Gracious","Mild","Harmless","Malignant"],3,"Benign means gentle and harmless; malignant (harmful, cancerous) is the opposite."),
+Q("eng","one","Usage","Choose the sentence in which the verb is used correctly:",["The hens have laid three eggs today.","He lay the book on the table yesterday.","She laid on the sofa all afternoon.","He is lying the carpet in the hall."],0,"'Lay' needs an object (lay, laid, laid). 'Lie' (lie, lay, lain) takes none. Only 'have laid three eggs' fits."),
+Q("eng","one","Articles","She was awarded ___ honorary degree by ___ University of Kashmir.",["an; the","a; the","an; a","the; the"],0,"'Honorary' begins with a vowel sound, so 'an'. A specific named university takes 'the'."),
+Q("eng","one","Pronouns","One must do ___ duty without expecting praise.",["his","their","your","one's"],3,"A sentence with the indefinite pronoun 'one' keeps 'one's' to stay consistent."),
+Q("eng","one","Phrasal verbs","The boy takes ___ his father in looks as well as in temperament.",["to","over","up","after"],3,"'Take after' means to resemble a parent or elder relative."),
+Q("eng","one","Sentence improvement","Choose the best correction: Not only did he fail the examination, but also he lost the scholarship.",["but he also lost the scholarship","but also lost he the scholarship","and also he lost the scholarship","No improvement"],0,"After the inverted 'Not only did he fail', the second part is normal order: 'but he also lost'. 'But also' should be followed by the same structure."),
+Q("eng","jumble","Rearranging sentences","Rearrange the sentences P, Q, R and S between sentences 1 and 6 to form a coherent paragraph:\n1. Glaciers in the Himalayas are retreating faster than at any time in recorded history.\nP. Rivers that depend on their meltwater may at first swell.\nQ. The long-term outcome, however, will be a steep fall in dry-season flow.\nR. Scientists attribute the retreat mainly to rising temperatures and black-carbon deposits.\nS. Millions of people downstream rely on that flow for farming and drinking water.\n6. Planning for this shift cannot be postponed.",["RPQS","RQPS","PRQS","SRPQ"],0,"Cause of the retreat (R); rivers swell at first (P); the long-term fall (Q); people who depend on that flow (S)."),
+Q("gki","stmt","Modern history: annexations","Consider the following statements about the British annexations under Lord Dalhousie:\n1. Satara was annexed in 1848 under the Doctrine of Lapse.\n2. Nagpur was annexed in 1854 under the Doctrine of Lapse.\n3. Awadh was annexed in 1856 under the Doctrine of Lapse.\n4. Dalhousie was Governor-General at the time of all these annexations.\nWhich of the statements given above is/are correct?",["1 and 4 only","2 and 4 only","All of the above","1, 2 and 4 only"],3,"Awadh was annexed in 1856 on the charge of misgovernance, not by lapse. Dalhousie served 1848-56. Correct: 1, 2, 4."),
+Q("gki","stmt","Modern history: reform movements","Consider the following statements about socio-religious organisations:\n1. The Brahmo Samaj was founded in 1828.\n2. The Arya Samaj was founded in 1865.\n3. The Prarthana Samaj was founded in 1867.\n4. The Ramakrishna Mission was founded in 1897.\nHow many of the statements given above are correct?",["Only one statement","Only two statements","Only three statements","All four statements"],2,"The Arya Samaj was founded by Dayanand Saraswati in 1875 at Bombay. Correct: 1, 3, 4."),
+Q("gki","stmt","Modern history: early nationalism","Consider the following statements about the early phase of the national movement:\n1. The Indian National Congress was founded in 1885 and W. C. Bonnerjee presided over its first session.\n2. The Surat split of the Congress took place in 1905.\n3. The Partition of Bengal was announced in 1905 and annulled in 1911.\n4. The Muslim League was founded at Dhaka in 1906.\nWhich of the statements given above is/are correct?",["1 and 3 only","3 and 4 only","1 and 4 only","1, 3 and 4 only"],3,"The Congress split at Surat in 1907, not 1905. Correct: 1, 3, 4."),
+Q("gki","stmt","Modern history: Gandhian phase","Consider the following statements about Gandhian struggles:\n1. The Champaran Satyagraha took place in 1917.\n2. The Kheda Satyagraha took place in 1918.\n3. The Rowlatt Satyagraha was launched in 1920.\n4. The Non-Cooperation Movement was withdrawn after the Chauri Chaura incident of 1922.\nHow many of the statements given above are correct?",["Only one statement","Only two statements","Only three statements","All four statements"],2,"The Rowlatt Satyagraha was launched in 1919 against the Rowlatt Act. Correct: 1, 2, 4."),
+Q("gki","stmt","Modern history: constitutional developments","Consider the following statements about constitutional developments:\n1. The Government of India Act 1858 transferred power from the Company to the Crown.\n2. The Indian Councils Act 1909 provided separate electorates for Muslims.\n3. The Government of India Act 1919 introduced dyarchy at the Centre.\n4. The Government of India Act 1935 abolished provincial autonomy.\nWhich of the statements given above is/are correct?",["1 and 2 only","2 only","1, 2 and 3 only","1, 2 and 4 only"],0,"Dyarchy under the 1919 Act was in the provinces, and the 1935 Act introduced provincial autonomy. Correct: 1, 2."),
+Q("gki","stmt","Modern history: 1940s","Consider the following statements about the 1940s:\n1. Vinoba Bhave was the first satyagrahi in the Individual Satyagraha of October 1940.\n2. The Cripps Mission came to India in 1943.\n3. The Simla Conference was convened by Wavell in 1946.\n4. The Royal Indian Navy mutiny took place in 1946.\nWhich of the statements given above is/are correct?",["1 and 4 only","1, 3 and 4 only","1, 2 and 4 only","1 only"],0,"The Cripps Mission came in March 1942, and the Simla Conference was in June-July 1945. Correct: 1, 4."),
+Q("gki","stmt","Modern history: Viceroys","Consider the following statements about the Governors-General and Viceroys:\n1. Lord Curzon partitioned Bengal in 1905.\n2. Lord Ripon passed the Vernacular Press Act.\n3. Lord Lytton held the Delhi Durbar of 1877.\n4. Lord Dufferin introduced the Ilbert Bill.\nHow many of the statements given above are correct?",["Only one statement","Only two statements","Only three statements","All four statements"],1,"The Vernacular Press Act (1878) was Lytton's and the Ilbert Bill (1883) was introduced under Ripon. Correct: 1, 3."),
+Q("gki","stmt","Modern history: expansion of Company rule","Consider the following statements about the establishment of Company rule:\n1. The Battle of Plassey was fought in 1757.\n2. The Battle of Buxar was fought in 1761.\n3. The Treaty of Allahabad (1765) granted the Diwani of Bengal, Bihar and Orissa to the Company.\n4. The Regulating Act was passed in 1784.\nWhich of the statements given above is/are correct?",["1, 3 and 4 only","1 only","3 only","1 and 3 only"],3,"Buxar was fought in 1764, and the Regulating Act was passed in 1773 (Pitt's India Act was 1784). Correct: 1, 3."),
+Q("gki","stmt","Modern history: revolutionary movement","Consider the following statements about revolutionary nationalism:\n1. The Ghadar Party was founded in 1913 at San Francisco.\n2. The Komagata Maru incident took place in 1914.\n3. Bhagat Singh and B. K. Dutt threw bombs in the Central Legislative Assembly in 1929.\n4. The Alipore Bomb case began in 1912.\nHow many of the statements given above are correct?",["Only one statement","Only two statements","Only three statements","All four statements"],2,"The Alipore Bomb case (Aurobindo Ghose, Barindra Ghose) dates to 1908. Correct: 1, 2, 3."),
+Q("gki","stmt","Modern history: integration","Consider the following statements about the integration of territories after 1947:\n1. A plebiscite was held in Junagadh in February 1948.\n2. Goa was liberated through Operation Vijay in 1961.\n3. Puducherry was transferred de jure to India in 1954.\n4. Hyderabad was integrated after Operation Polo in 1949.\nWhich of the statements given above is/are correct?",["1, 2 and 3 only","1, 2 and 4 only","1 and 2 only","2 only"],2,"Puducherry's de jure transfer was in 1962 and Operation Polo took place in September 1948. Correct: 1, 2."),
+Q("gki","stmt","Medieval history: Delhi Sultanate","Consider the following statements about the Delhi Sultanate:\n1. Qutbuddin Aibak founded the Mamluk (Slave) dynasty in 1206.\n2. Alauddin Khalji introduced market control measures.\n3. Timur invaded India during the reign of Muhammad bin Tughlaq.\n4. Firoz Shah Tughlaq founded the cities of Hisar and Fatehabad.\nWhich of the statements given above is/are correct?",["1 and 2 only","All of the above","2 and 4 only","1, 2 and 4 only"],3,"Timur invaded in 1398 in the reign of Nasiruddin Mahmud Tughlaq. Correct: 1, 2, 4."),
+Q("gki","stmt","Medieval history: Mughals","Consider the following statements about the early Mughals:\n1. The First Battle of Panipat was fought in 1526.\n2. The Battle of Khanwa was fought in 1528.\n3. The Battle of Haldighati was fought in 1565.\n4. The Second Battle of Panipat (1556) was fought by Akbar's forces against Hemu.\nWhich of the statements given above is/are correct?",["1, 3 and 4 only","1, 2 and 4 only","1 and 4 only","4 only"],2,"Khanwa was in 1527 against Rana Sanga, and Haldighati was in 1576 between Akbar and Maharana Pratap. Correct: 1, 4."),
+Q("gki","stmt","Current affairs: International Solar Alliance","Consider the following statements about the International Solar Alliance (ISA), as reported in November 2026:\n1. The Bahamas became the 116th member of the ISA.\n2. India was re-elected President of the ISA Assembly for a third term.\n3. The ISA has its headquarters in New Delhi.\n4. France continues as Co-President of the ISA.\nWhich of the statements given above is/are correct?",["1, 2 and 4 only","All of the above","1 and 2 only","2 and 4 only"],0,"The ISA is headquartered in Gurugram, Haryana, not New Delhi. Correct: 1, 2, 4."),
+Q("gki","stmt","Current affairs: awards and cleanliness","Consider the following statements about recent national awards and rankings:\n1. Navi Mumbai topped the Super Swachh League in Swachh Survekshan 2025-26.\n2. Jammu ranked first in the Cleanest Himalayan Cities category.\n3. The Ministry of Railways won the PM Surya Ghar Excellence Award 2026.\n4. Two athletes received the Khel Ratna in the National Sports Awards 2025.\nWhich of the statements given above is/are correct?",["3 only","1, 3 and 4 only","1 only","1 and 3 only"],3,"Rudrapur ranked first and Jammu second among Himalayan cities, and no Khel Ratna was awarded in 2025. Correct: 1, 3."),
+Q("gki","stmt","Current affairs: sports and records","Consider the following statements:\n1. Jay Shah was re-elected unopposed as Chairman of the ICC.\n2. India will host the ICC Champions Trophy in 2029.\n3. India will co-host the 2031 ODI World Cup with Sri Lanka.\n4. Anuj Shrivatri became India's 100th Grandmaster.\nWhich of the statements given above is/are correct?",["1 and 4 only","All of the above","1, 2 and 4 only","1 and 2 only"],2,"The 2031 ODI World Cup is to be co-hosted by India and Bangladesh. Correct: 1, 2, 4."),
+Q("gki","stmt","Science: nuclear energy","Consider the following statements about nuclear reactors:\n1. Heavy water acts as a moderator by slowing down neutrons.\n2. Control rods made of boron or cadmium absorb neutrons.\n3. A fast breeder reactor uses fast neutrons and can produce more fissile material than it consumes.\n4. Thorium-232 is itself a fissile isotope.\nHow many of the statements given above are correct?",["Only one statement","Only two statements","Only three statements","All four statements"],2,"Thorium-232 is fertile; it must absorb a neutron to become fissile uranium-233. Correct: 1, 2, 3."),
+Q("gki","stmt","Polity: Fundamental Duties and Preamble","Consider the following statements:\n1. The words 'Socialist' and 'Secular' were added to the Preamble by the 42nd Amendment.\n2. Fundamental Duties were added on the recommendation of the Swaran Singh Committee.\n3. The 86th Amendment added a Fundamental Duty relating to education of children.\n4. Fundamental Duties are directly enforceable by courts.\nWhich of the statements given above is/are correct?",["1, 2 and 3 only","1 and 3 only","All of the above","1 and 2 only"],0,"The duties are non-justiciable. The 86th Amendment (2002) added the 11th duty. Correct: 1, 2, 3."),
+Q("gki","stmt","Polity: ordinances","Consider the following statements about ordinances under Article 123:\n1. An ordinance must be laid before Parliament after it reassembles.\n2. An ordinance can be promulgated only when Parliament is not in session.\n3. An ordinance can be used to amend the Constitution.\n4. An ordinance can be issued on a subject outside the legislative power of Parliament.\nWhich of the statements given above is/are correct?",["2 only","1, 2 and 4 only","1 and 2 only","1 only"],2,"An ordinance cannot amend the Constitution and cannot go beyond Parliament's legislative powers. Correct: 1, 2."),
+Q("gki","pair","Culture: classical dances","Consider the following classical dances and their states of origin:\n1. Kuchipudi : Andhra Pradesh\n2. Sattriya : Odisha\n3. Bharatanatyam : Tamil Nadu\n4. Mohiniyattam : Karnataka\nHow many of the pairs given above are correctly matched?",["Only one pair","Only two pairs","Only three pairs","All four pairs"],1,"Sattriya is from Assam and Mohiniyattam from Kerala. Correct: 1, 3."),
+Q("gki","one","Culture: folk art","Sohrai and Khovar paintings are traditionally associated with which state?",["Odisha","Chhattisgarh","Madhya Pradesh","Jharkhand"],3,"Sohrai and Khovar are wall-painting traditions of the Hazaribagh region of Jharkhand, with GI recognition."),
+Q("gki","pair","Books and authors","Consider the following works and their authors:\n1. Gora : Rabindranath Tagore\n2. Devdas : Sarat Chandra Chattopadhyay\n3. Kamayani : Jaishankar Prasad\n4. Godan : Mahadevi Varma\nHow many of the pairs given above are correctly matched?",["Only one pair","Only two pairs","Only three pairs","All four pairs"],2,"Godan is a novel by Premchand; Mahadevi Varma was a Chhayavadi poet. Correct: 1, 2, 3."),
+Q("gki","one","Books and authors","The novel 'Train to Pakistan', set during the Partition, was written by:",["Khushwant Singh","Bhisham Sahni","Amrita Pritam","Saadat Hasan Manto"],0,"Khushwant Singh wrote Train to Pakistan (1956). Bhisham Sahni's Partition novel is Tamas."),
+Q("gki","pair","National awards","Consider the following literary awards and their recipients:\n1. 59th Jnanpith Award : Vinod Kumar Shukla\n2. First Jnanpith Award (1965) : G. Sankara Kurup\n3. 60th Jnanpith Award : Mamta Kalia\n4. Sahitya Akademi Award 2025 (English novel) : Navtej Sarna\nWhich of the pairs given above is/are correctly matched?",["All of the above","1, 2 and 4 only","2 and 4 only","1 and 2 only"],1,"The 60th Jnanpith Award went to the Tamil poet R. Vairamuthu; Mamta Kalia won the Sahitya Akademi for Hindi. Correct: 1, 2, 4."),
+Q("gki","one","National awards","Who was the first Indian woman to be awarded the Bharat Ratna?",["Mother Teresa","M. S. Subbulakshmi","Lata Mangeshkar","Indira Gandhi"],3,"Indira Gandhi received the Bharat Ratna in 1971. Mother Teresa (1980) was born in Skopje."),
+Q("gki","pair","Nobel Prize 2026","Consider the following Nobel Prize 2026 categories and their subjects or laureates:\n1. Medicine : Optogenetics (light-gated ion channels)\n2. Physics : Francis Halzen\n3. Peace : Anne Carson\n4. Chemistry : Henri B. Kagan\nHow many of the pairs given above are correctly matched?",["Only one pair","Only two pairs","Only three pairs","All four pairs"],2,"Anne Carson won the Literature prize; Navanethem Pillay won the Peace prize. Correct: 1, 2, 4."),
+Q("gkj","pair","Kashmir history: dynasties","Consider the following rulers and their dynasties:\n1. Lalitaditya Muktapida : Karkota\n2. Avantivarman : Utpala\n3. Didda : Lohara\n4. Harsha (1089-1101) : Karkota\nHow many of the pairs given above are correctly matched?",["Only one pair","Only two pairs","Only three pairs","All four pairs"],2,"Harsha belonged to the Lohara dynasty; the Karkotas ruled in the 7th-9th centuries. Correct: 1, 2, 3."),
+Q("gkj","pair","Dogra period","Consider the following Dogra rulers and events:\n1. Gulab Singh : Treaty of Amritsar, 1846\n2. Ranbir Singh : Succeeded to the throne in 1857\n3. Hari Singh : State Subject notification of 1927\n4. Pratap Singh : Signed the Instrument of Accession\nWhich of the pairs given above is/are correctly matched?",["All of the above","2 and 3 only","1, 2 and 3 only","1 and 2 only"],2,"Hari Singh signed the Instrument of Accession in October 1947; Pratap Singh ruled 1885-1925. Correct: 1, 2, 3."),
+Q("gkj","pair","Political movements","Consider the following events in Kashmir's political history:\n1. Muslim Conference formed : 1932\n2. Naya Kashmir manifesto : 1950\n3. National Conference name adopted : 1939\n4. Quit Kashmir Movement : 1946\nWhich of the pairs given above is/are correctly matched?",["1 and 3 only","1, 3 and 4 only","1 and 4 only","3 and 4 only"],1,"The Naya Kashmir manifesto was adopted in 1944. Correct: 1, 3, 4."),
+Q("gkj","pair","Lakes","Consider the following lakes and the districts in which they lie:\n1. Wular Lake : Bandipora\n2. Dal Lake : Srinagar\n3. Nigeen Lake : Anantnag\n4. Manasbal Lake : Pulwama\nHow many of the pairs given above are correctly matched?",["Only one pair","Only two pairs","Only three pairs","All four pairs"],1,"Nigeen is in Srinagar and Manasbal in Ganderbal. Correct: 1, 2."),
+Q("gkj","pair","Passes","Consider the following mountain passes and what they connect or where they lie:\n1. Sinthan Pass : Anantnag and Kishtwar\n2. Razdan Pass : Kashmir Valley and Gurez\n3. Banihal Pass : Zanskar range\n4. Zoji La : Pir Panjal range\nWhich of the pairs given above is/are correctly matched?",["1 and 2 only","1 only","1, 2 and 4 only","2 only"],0,"Banihal lies in the Pir Panjal range and Zoji La in the Great Himalayan range. Correct: 1, 2."),
+Q("gkj","pair","Handicrafts","Consider the following Kashmiri crafts and their descriptions:\n1. Kani : Woven shawls from Kanihama in Budgam\n2. Sozni : Fine needle embroidery on shawls\n3. Phulkari : Traditional Kashmiri embroidery\n4. Kangri : Portable earthen fire-pot\nHow many of the pairs given above are correctly matched?",["Only one pair","Only two pairs","Only three pairs","All four pairs"],2,"Phulkari is a folk embroidery of Punjab. Correct: 1, 2, 4."),
+Q("gkj","stmt","Modern J&K history","Consider the following statements:\n1. The Treaty of Amritsar (1846) was signed against a payment of Rs 75 lakh (Nanakshahi).\n2. Hari Singh succeeded Pratap Singh in 1925.\n3. The Instrument of Accession was signed on 15 August 1947.\n4. The J&K Constituent Assembly first met in October 1951.\nWhich of the statements given above is/are correct?",["2 and 4 only","1 and 4 only","1 and 2 only","1, 2 and 4 only"],3,"The Instrument of Accession was signed on 26 October 1947 and accepted on 27 October. Correct: 1, 2, 4."),
+Q("gkj","stmt","Post-1947 J&K chronology","Consider the following statements:\n1. The Delhi Agreement was signed in 1952.\n2. Sheikh Abdullah was dismissed and arrested in August 1953.\n3. The Constitution of J&K came into force on 26 January 1957.\n4. Article 370 was abrogated in 2018.\nHow many of the statements given above are correct?",["Only one statement","Only two statements","Only three statements","All four statements"],2,"Article 370 was abrogated on 5 August 2019. Correct: 1, 2, 3."),
+Q("gkj","stmt","Ancient and medieval Kashmir","Consider the following statements:\n1. The Rajatarangini was composed by Bilhana.\n2. Shah Mir founded the Sultanate of Kashmir in 1339.\n3. The Chak dynasty preceded the Shah Mir dynasty.\n4. Akbar's forces conquered Kashmir in 1586.\nWhich of the statements given above is/are correct?",["1, 2 and 4 only","4 only","2 and 4 only","2, 3 and 4 only"],2,"Kalhana wrote the Rajatarangini; the Chaks (1561-86) followed the Shah Miris. Correct: 2, 4."),
+Q("gkj","stmt","J&K current affairs","Consider the following statements about recent events in Jammu and Kashmir:\n1. Operation Chhatru was carried out in Kishtwar in November 2025.\n2. J&K held its first limestone block auction in November 2025.\n3. The first auction covered blocks in Anantnag, Rajouri and Poonch.\n4. Operation Chhatru was conducted in Udhampur district.\nWhich of the statements given above is/are correct?",["1, 2 and 3 only","2 and 3 only","All of the above","1 and 3 only"],0,"Operation Chhatru was in the Kishtwar forests by the White Knight Corps and J&K Police. Correct: 1, 2, 3."),
+Q("nr","series","Number series","Find the next term: 5, 11, 23, 47, 95, ?",["189","191","193","190"],1,"Each term is double the previous term plus 1: 95 x 2 + 1 = 191."),
+Q("nr","one","Coding-decoding","If CHAIR is coded as EJCKT, how is TABLE coded in the same code?",["VCDMG","VCDNG","UCDNG","VDCNG"],1,"Each letter is moved two places forward: T-V, A-C, B-D, L-N, E-G."),
+Q("nr","one","Blood relations","Pointing to a man, Riya said, \"His mother is the only daughter of my mother.\" How is Riya related to the man?",["Sister","Aunt","Grandmother","Mother"],3,"The only daughter of Riya's mother is Riya herself, so she is the man's mother."),
+Q("nr","one","Direction sense","A man walks 8 km north, turns right and walks 6 km, turns right again and walks 8 km, then turns left and walks 6 km. His final position from the start is:",["12 km West","20 km East","12 km East","12 km South"],2,"After north 8, east 6, south 8 he is 6 km east of the start; turning left (east) he walks 6 km more: 12 km east."),
+Q("nr","one","Ranking","In a row of 40 students, Rahul is 12th from the left and Amit is 15th from the right. How many students are between them?",["12","13","14","15"],1,"Amit is 40 - 15 + 1 = 26th from the left. Students between = 26 - 12 - 1 = 13."),
+Q("nr","one","Calendar","If 5 March 2026 was a Thursday, what day of the week was 5 November 2026?",["Thursday","Wednesday","Friday","Tuesday"],0,"From 5 March to 5 November is 245 days = 35 weeks exactly, so the day is the same: Thursday."),
+Q("nr","one","Clock","The angle between the hands of a clock at 4:20 is:",["15 degrees","10 degrees","20 degrees","5 degrees"],1,"Hour hand = 4 x 30 + 20 x 0.5 = 130 degrees; minute hand = 20 x 6 = 120 degrees. The difference is 10 degrees."),
+Q("nr","puz","Syllogism","Statements: All pens are books. Some books are bags. No bag is a box. Some boxes are books.\nConclusions:\n1. Some books are not bags.\n2. Some pens are bags.\n3. Some bags are not boxes.\n4. All boxes are books.\nWhich of the conclusions given above definitely follow(s) from the statements?",["1, 3 and 4 only","1 only","3 only","1 and 3 only"],3,"Books that are boxes cannot be bags, and bags exist, none of which is a box. 'Some pens are bags' and 'All boxes are books' are not forced. Correct: 1, 3."),
+Q("nr","puz","Ordering","Six persons P, Q, R, S, T and U have different weights. P is heavier than Q. R is lighter than Q but heavier than S. T is heavier than P. U is lighter than R.\n1. T is the heaviest.\n2. S is the lightest.\n3. R is lighter than P.\n4. U is lighter than Q.\nWhich of the statements given above is/are definitely true?",["3 and 4 only","1, 3 and 4 only","1 and 4 only","1 and 3 only"],1,"The order is T > P > Q > R > S, U with S and U not compared. S need not be the lightest. Correct: 1, 3, 4."),
+Q("nr","puz","Linear arrangement","Five friends A, B, C, D and E sit in a row facing north. B is not at either end. C sits immediately to the right of A. E sits at least two places to the right of D. B sits somewhere to the right of C.\n1. E sits at the extreme right.\n2. A sits at the extreme left.\n3. B sits next to E.\n4. D sits to the left of A.\nWhich of the statements given above is/are definitely true?",["1 and 3 only","1, 3 and 4 only","1, 2 and 3 only","1 only"],0,"Only two arrangements work: A C D B E and D A C B E. E is at the right end and B is next to E in both. Correct: 1, 3."),
+Q("nr","calc","Percentage","The price of sugar rises by 25%. By what percentage must a family cut its consumption so that its expenditure stays the same?",["15%","16.67%","20%","25%"],2,"New price = 1.25. Required reduction = 0.25/1.25 = 20%."),
+Q("nr","calc","Discount","Two successive discounts of 20% and 15% are equal to a single discount of:",["30%","32%","34%","35%"],1,"Net factor = 0.8 x 0.85 = 0.68, so the single discount is 32%."),
+Q("nr","calc","Compound interest","The difference between compound interest and simple interest on Rs 5,000 for 2 years at 8% per annum is:",["Rs 16","Rs 32","Rs 40","Rs 64"],1,"Difference = P(r/100)^2 = 5000 x 0.0064 = Rs 32."),
+Q("nr","calc","Mixtures","A mixture of 60 litres has milk and water in the ratio 2 : 1. How much water must be added to make the ratio 1 : 1?",["10 litres","20 litres","30 litres","40 litres"],1,"Milk = 40 L, water = 20 L. For 1 : 1 water must be 40 L, so add 20 L."),
+Q("nr","calc","Time and work","A can finish a job in 12 days and B in 18 days. They work together for 4 days and then A leaves. B alone finishes the rest in:",["6 days","8 days","10 days","12 days"],1,"In 4 days they do 4 x (1/12 + 1/18) = 5/9. The remaining 4/9 takes B (4/9) x 18 = 8 days."),
+Q("nr","calc","Averages","The average of five consecutive odd numbers is 41. The largest of them is:",["43","45","47","49"],1,"The middle number is 41, so the numbers are 37, 39, 41, 43, 45."),
+Q("nr","calc","Time, speed, distance","A train 180 m long crosses a pole in 12 seconds. How long will it take to cross a platform 270 m long?",["24 seconds","27 seconds","30 seconds","36 seconds"],2,"Speed = 15 m/s. Distance = 180 + 270 = 450 m, so time = 450/15 = 30 seconds."),
+Q("nr","calc","Boats and streams","A boat's speed in still water is 12 km/h and the stream flows at 4 km/h. The time taken to go 48 km downstream and return is:",["8 hours","9 hours","10 hours","12 hours"],1,"Downstream speed 16 km/h gives 3 h; upstream speed 8 km/h gives 6 h. Total is 9 hours."),
+Q("nr","calc","Percentage","In an election 10% of 20,000 votes were invalid and the winner got 55% of the valid votes. The winner's majority is:",["1,600","1,800","1,980","2,000"],1,"Valid votes = 18,000; winner 9,900, loser 8,100. Majority = 1,800."),
+Q("nr","calc","Number system","The unit digit of 7^53 is:",["1","3","7","9"],2,"The unit digits of powers of 7 repeat as 7, 9, 3, 1. Since 53 leaves remainder 1 on division by 4, the digit is 7."),
+Q("nr","calc","Simplification","The value of 25% of 480 + 15% of 200 is:",["140","150","160","170"],1,"25% of 480 = 120 and 15% of 200 = 30; the sum is 150."),
+Q("nr","calc","Squares","The square root of 1764 is:",["38","42","44","46"],1,"42 x 42 = 1764."),
+Q("nr","calc","HCF","The HCF of 36 and 84 is:",["6","12","18","24"],1,"36 = 2^2 x 3^2 and 84 = 2^2 x 3 x 7; the HCF is 4 x 3 = 12."),
+Q("nr","calc","Mensuration","The perimeter of a rectangle of length 18 cm and breadth 12 cm is:",["30 cm","54 cm","60 cm","216 cm"],2,"Perimeter = 2 x (18 + 12) = 60 cm."),
+Q("nr","calc","Simple interest","The simple interest on Rs 4,000 at 5% per annum for 3 years is:",["Rs 500","Rs 600","Rs 700","Rs 800"],1,"SI = 4000 x 5 x 3 / 100 = Rs 600."),
+Q("comp","one","MS Word","In MS Word, which shortcut applies Small Caps to the selected text?",["Ctrl+Shift+A","Ctrl+Alt+K","Ctrl+Shift+K","Shift+F3"],2,"Ctrl+Shift+K gives Small Caps. Ctrl+Shift+A gives All Caps and Shift+F3 cycles the case."),
+Q("comp","one","MS Excel","The maximum number of rows in a worksheet in MS Excel 2007 and later versions is:",["65,536","16,384","1,048,576","1,024,000"],2,"Newer Excel has 1,048,576 rows and 16,384 columns. 65,536 rows was the limit in Excel 2003."),
+Q("comp","one","Internet","Which protocol is used to send email from a client to a mail server?",["POP3","IMAP","FTP","SMTP"],3,"SMTP sends mail. POP3 and IMAP are used to retrieve it."),
+Q("comp","one","Networking","Which layer of the OSI model is mainly responsible for routing packets between networks?",["Data Link layer","Network layer","Transport layer","Session layer"],1,"The Network layer handles logical addressing (IP) and routing."),
+Q("comp","one","Number systems","The binary equivalent of the decimal number 45 is:",["101011","101101","110101","101110"],1,"45 = 32 + 8 + 4 + 1, which is 101101."),
+Q("comp","app","MS Excel: application","Marks are in B2:B50 and the teacher wants each student's rank in column C, with the formula copied down. Which formula in C2 is correct?",["=RANK(B2,$B$2:$B$50)","=RANK(B2,B2:B50)","=COUNT(B2:B50)","=MAX(B2:B50)"],0,"Locking the range with $ keeps it fixed when the formula is copied down, so every row is ranked against all 49 scores."),
+Q("comp","app","MS Excel: application","Full names such as 'Ali Khan' are in column A. The clerk needs only the first name in B2. Which formula works?",["=LEFT(A2,FIND(\" \",A2))","=RIGHT(A2,FIND(\" \",A2)-1)","=MID(A2,FIND(\" \",A2),1)","=LEFT(A2,FIND(\" \",A2)-1)"],3,"FIND locates the space; subtracting 1 stops just before it. Without -1 the space would be included."),
+Q("comp","app","MS Word: application","A 40-page report needs an automatically generated table of contents. What should be done first?",["Apply Heading styles to chapter titles","Type the headings and page numbers manually","Insert a table with three columns","Insert page numbers in the footer"],0,"The Table of Contents tool builds the list from Heading styles, so those must be applied first."),
+Q("comp","app","Cyber safety: application","A person receives an email that appears to be from a bank asking him to click a link and enter his password. What is the best response?",["Click the link and verify the account","Reply with the password to avoid blocking","Do not click; report it as phishing and delete it","Forward it to friends as a warning"],2,"This is a phishing attempt. The safe response is not to click or reply, and to report it."),
+Q("comp","app","MS PowerPoint: application","A school wants its logo and a footer to appear automatically on every slide. Where should the logo be inserted?",["Slide Sorter view","Slide Master","Notes Page","Handout Master"],1,"Items placed on the Slide Master appear on all slides that use the layouts."),
+Q("comp","stmt","MS Excel","Consider the following statements about MS Excel:\n1. An absolute cell reference uses the dollar sign ($).\n2. The VLOOKUP function performs an exact match by default.\n3. COUNTA counts the cells that are not empty.\n4. Ctrl+Shift+; inserts the current date.\nWhich of the statements given above is/are correct?",["1 only","3 only","1, 3 and 4 only","1 and 3 only"],3,"VLOOKUP defaults to approximate match (TRUE). Ctrl+; gives the date and Ctrl+Shift+; gives the time. Correct: 1, 3."),
+Q("comp","stmt","MS Word","Consider the following statements about MS Word:\n1. Mail Merge combines a main document with a data source.\n2. Headers and footers are added from the Insert tab.\n3. Ctrl+E right-aligns the selected paragraph.\n4. Ctrl+J left-aligns the selected paragraph.\nWhich of the statements given above is/are correct?",["1 only","1 and 2 only","1, 2 and 4 only","1, 2 and 3 only"],1,"Ctrl+E centres a paragraph and Ctrl+J justifies it. Correct: 1, 2."),
+Q("comp","stmt","MS PowerPoint","Consider the following statements about MS PowerPoint:\n1. F5 starts the slide show from the first slide.\n2. Shift+F5 starts the slide show from the current slide.\n3. Slide Sorter view is useful for rearranging slides.\n4. The default file extension is .ppt.\nHow many of the statements given above are correct?",["Only one statement","Only two statements","Only three statements","All four statements"],2,"The default extension in modern versions is .pptx. Correct: 1, 2, 3."),
+Q("comp","stmt","General computing","Consider the following statements:\n1. The BIOS firmware is stored in non-volatile memory.\n2. 1 GB equals 1000 KB.\n3. A compiler translates the whole program before execution, while an interpreter works line by line.\n4. RAM is non-volatile memory.\nWhich of the statements given above is/are correct?",["1 and 3 only","1 only","3 only","1, 2 and 3 only"],0,"1 GB = 1024 MB (1024 x 1024 KB) and RAM loses its contents when power is off. Correct: 1, 3."),
+Q("comp","stmt","Networking","Consider the following statements:\n1. An IPv4 address is 64 bits long.\n2. An IPv6 address is 128 bits long.\n3. HTTPS uses port 443 by default.\n4. DNS translates domain names into IP addresses.\nWhich of the statements given above is/are correct?",["2 and 3 only","3 and 4 only","2, 3 and 4 only","2 and 4 only"],2,"IPv4 addresses are 32 bits. Correct: 2, 3, 4.")
+];
+
+/* ===================== HELPERS ===================== */
+function $(id){return document.getElementById(id);}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pad(n){return (n<10?"0":"")+n;}
+function fmtT(s){s=Math.max(0,Math.round(s));var m=Math.floor(s/60),x=s%60;return m+"m "+pad(x)+"s";}
+function secIdx(id){for(var i=0;i<SECTIONS.length;i++)if(SECTIONS[i].id===id)return i;return -1;}
+function getUid(){try{var u=localStorage.getItem("jkp_uid_"+MOCK_ID);if(!u){u="u"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem("jkp_uid_"+MOCK_ID,u);}return u;}catch(e){return "u"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);}}
+var UID = getUid();
+
+/* ===================== HOME ===================== */
+$("mockTag").textContent = MOCK_ID;
+(function buildHome(){
+  var h="<tr><th>Section</th><th>Questions</th><th>Marks</th></tr>", tq=0;
+  SECTIONS.forEach(function(s){var n=DATA.filter(function(q){return q.sec===s.id;}).length;tq+=n;h+="<tr><td>"+s.name+"</td><td>"+n+"</td><td>"+n+"</td></tr>";});
+  h+="<tr><th>Total</th><th>"+tq+"</th><th>"+tq+"</th></tr>";
+  $("patTable").innerHTML=h;
+  var t="<tr><th>Section</th><th>One-liners</th><th>Other types</th></tr>";
+  SECTIONS.forEach(function(s){
+    var qs=DATA.filter(function(q){return q.sec===s.id;});
+    var one=qs.filter(function(q){return q.type==="one";}).length;
+    var other={};qs.forEach(function(q){if(q.type!=="one")other[q.type]=(other[q.type]||0)+1;});
+    var txt=Object.keys(other).map(function(k){return other[k]+" "+TYPE_LABEL[k].toLowerCase();}).join(", ")||"-";
+    t+="<tr><td>"+s.short+"</td><td>"+one+"</td><td>"+txt+"</td></tr>";
+  });
+  $("typeTable").innerHTML=t;
+})();
+
+/* ===================== LEADERBOARD ===================== */
+function lbFetch(extra){
+  var p="mock="+encodeURIComponent(MOCK_ID)+"&max="+MAX_MARKS+"&uid="+encodeURIComponent(UID)+(extra||"");
+  return fetch(LB_URL+"?"+p).then(function(r){return r.json();});
+}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function renderLB(box,d){
+  box.innerHTML="";
+  if(!d||!d.ok){box.appendChild(el("div","note","Leaderboard is not reachable right now."+(d&&d.error?" ("+d.error+")":"")));return;}
+  var head=el("div","mut","Participants: "+d.total);
+  box.appendChild(head);
+  if(d.me){box.appendChild(el("div","note","Your rank: #"+d.me.rank+" of "+d.total+" with "+d.me.marks+" marks"));}
+  box.appendChild(el("h3",null,"Top 10")).style.margin="14px 0 6px";
+  if(!d.top.length){box.appendChild(el("div","mut","No scores yet. Be the first!"));}
+  var hdr=el("div","lbrow small mut");["Rank","Name","Marks","Time"].forEach(function(x){hdr.appendChild(el("div",null,x));});
+  if(d.top.length)box.appendChild(hdr);
+  d.top.forEach(function(r){
+    var row=el("div","lbrow"+(r.me?" me":""));
+    row.appendChild(el("div","rk"+(r.rank<=3?" r"+r.rank:""),r.rank));
+    var nm=el("div",null,r.name);nm.appendChild(el("div","small mut",r.correct+" correct, "+r.wrong+" wrong"));row.appendChild(nm);
+    row.appendChild(el("div",null,String(r.marks)));
+    row.appendChild(el("div","small",fmtT(r.time)));
+    box.appendChild(row);
+  });
+  if(d.total>0){
+    box.appendChild(el("h3",null,"Everyone, by score band")).style.margin="18px 0 6px";
+    var labels=["80% and above","60% to 80%","40% to 60%","Below 40%"];
+    d.buckets.forEach(function(c,i){
+      var pct=d.total?Math.round(c/d.total*100):0;
+      var row=el("div","hbar");row.appendChild(el("div",null,labels[i]));
+      var t=el("div","hb-t"),f=el("div","hb-f");f.style.width=pct+"%";t.appendChild(f);row.appendChild(t);
+      row.appendChild(el("div","small",c+" ("+pct+"%)"));
+      box.appendChild(row);
+    });
+  }
+}
+function loadLB(box){
+  box.innerHTML='<div class="mut">Loading&hellip;</div>';
+  return lbFetch("").then(function(d){renderLB(box,d);}).catch(function(){renderLB(box,{ok:false});});
+}
+loadLB($("homeLB"));
+
+/* ===================== TEST ===================== */
+var paper=[], ans=[], vis=[], mrk=[], cur=0, tLeft=DURATION, tick=null, startedAt=0, curSec=0, finished=false, userName="";
+
+function buildPaper(){
+  paper=[];
+  SECTIONS.forEach(function(s){
+    DATA.filter(function(q){return q.sec===s.id;}).forEach(function(q){
+      var idx=shuffle(q.opts.map(function(_,i){return i;}));
+      paper.push({q:q,order:idx,ans:idx.indexOf(q.ans)});
+    });
+  });
+  ans=paper.map(function(){return -1;});
+  vis=paper.map(function(){return false;});
+  mrk=paper.map(function(){return false;});
+}
+$("startBtn").onclick=function(){
+  var n=$("nm").value.trim().replace(/\s+/g," ");
+  if(!n){$("nm").placeholder="Please enter your name";$("nm").style.outline="2px solid #c62828";$("nm").focus();return;}
+  userName=n;buildPaper();
+  $("home").classList.add("hide");$("test").classList.remove("hide");
+  $("who").textContent=userName;
+  startedAt=Date.now();tLeft=DURATION;drawTabs();go(0);
+  tick=setInterval(function(){
+    tLeft=DURATION-Math.floor((Date.now()-startedAt)/1000);
+    var h=Math.floor(tLeft/3600),m=Math.floor(tLeft%3600/60),s=tLeft%60;
+    $("timer").textContent=pad(Math.max(h,0))+":"+pad(Math.max(m,0))+":"+pad(Math.max(s,0));
+    if(tLeft<=600)$("timer").classList.add("low");
+    if(tLeft<=0){finish(true);}
+  },1000);
+  window.onbeforeunload=function(){return finished?undefined:"Test in progress";};
+};
+function secRange(si){var f=-1,l=-1;paper.forEach(function(p,i){if(secIdx(p.q.sec)===si){if(f<0)f=i;l=i;}});return [f,l];}
+function drawTabs(){
+  var t=$("tabs");t.innerHTML="";
+  SECTIONS.forEach(function(s,i){
+    var r=secRange(i);var b=el("button","tab"+(i===curSec?" on":""),s.short+" ("+(r[1]-r[0]+1)+")");
+    b.onclick=function(){go(r[0]);};t.appendChild(b);
+  });
+}
+function go(i){
+  if(i<0||i>=paper.length)return;
+  cur=i;vis[i]=true;
+  var p=paper[i],q=p.q;curSec=secIdx(q.sec);drawTabs();
+  $("secName").textContent=SECTIONS[curSec].name;
+  var r=secRange(curSec);
+  $("qhead").innerHTML="";
+  $("qhead").appendChild(el("div","mut","Question "+(i+1)+" of "+paper.length+"  (Q"+(i-r[0]+1)+" in this section)"));
+  var bd=el("div",null);bd.style.marginTop="6px";bd.appendChild(el("span","badge",q.chap));bd.appendChild(el("span","badge",TYPE_LABEL[q.type]));$("qhead").appendChild(bd);
+  if(q.pass){$("qpass").textContent=q.pass;$("qpass").classList.remove("hide");}else{$("qpass").classList.add("hide");}
+  $("qtext").textContent=q.text;
+  var o=$("opts");o.innerHTML="";
+  p.order.forEach(function(oi,k){
+    var b=el("button","opt"+(ans[i]===k?" sel":""));
+    b.appendChild(el("b",null,"ABCD"[k]+"."));b.appendChild(el("span",null,q.opts[oi]));
+    b.onclick=function(){ans[i]=k;go(i);};
+    o.appendChild(b);
+  });
+  drawPal();
+}
+function drawPal(){
+  var pal=$("pal");pal.innerHTML="";
+  var a=0,na=0,m=0,nv=0;
+  paper.forEach(function(p,i){
+    var cls="pb";
+    if(ans[i]>=0&&mrk[i]){cls+=" am";m++;a++;}
+    else if(mrk[i]){cls+=" m";m++;na++;}
+    else if(ans[i]>=0){cls+=" a";a++;}
+    else if(vis[i]){cls+=" v";na++;}
+    else nv++;
+    if(i===cur)cls+=" cur";
+    var b=el("button",cls,String(i+1));b.onclick=function(){go(i);};pal.appendChild(b);
+  });
+  $("counts").textContent="Answered: "+a+"  |  Not answered: "+na+"  |  Marked: "+m+"  |  Not visited: "+nv;
+}
+$("saveNext").onclick=function(){mrk[cur]=false;go(cur+1<paper.length?cur+1:cur);};
+$("markNext").onclick=function(){mrk[cur]=true;go(cur+1<paper.length?cur+1:cur);};
+$("prev").onclick=function(){go(cur-1);};
+$("clear").onclick=function(){ans[cur]=-1;mrk[cur]=false;go(cur);};
+$("submitTop").onclick=function(){
+  var un=ans.filter(function(a){return a<0;}).length;
+  var old=document.getElementById("cfm");if(old)old.remove();
+  var ov=document.createElement("div");ov.id="cfm";
+  ov.style.cssText="position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.55);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px";
+  ov.innerHTML='<div style="background:#fff;color:#111;border-radius:12px;padding:20px;max-width:360px;width:100%;font-family:inherit"><div style="font-weight:700;font-size:1.1rem;margin-bottom:8px">Submit the test now?</div><div style="margin-bottom:16px">Unanswered questions: '+un+'</div><div style="display:flex;gap:10px;justify-content:flex-end"><button id="cfmNo" style="padding:10px 16px;border-radius:8px;border:1px solid #999;background:#eee;color:#111;cursor:pointer">Cancel</button><button id="cfmYes" style="padding:10px 16px;border-radius:8px;border:0;background:#c62828;color:#fff;font-weight:700;cursor:pointer">Submit</button></div></div>';
+  document.body.appendChild(ov);
+  document.getElementById("cfmNo").onclick=function(){ov.remove();};
+  document.getElementById("cfmYes").onclick=function(){ov.remove();finish(false);};
+};
+
+/* ===================== RESULT ===================== */
+var RES=null;
+function finish(auto){
+  if(finished)return;finished=true;clearInterval(tick);window.onbeforeunload=null;
+  var used=Math.min(DURATION,Math.floor((Date.now()-startedAt)/1000));
+  var c=0,w=0,u=0,sec=SECTIONS.map(function(){return {c:0,w:0,u:0,n:0};});
+  paper.forEach(function(p,i){
+    var si=secIdx(p.q.sec);sec[si].n++;
+    if(ans[i]<0){u++;sec[si].u++;}
+    else if(ans[i]===p.ans){c++;sec[si].c++;}
+    else{w++;sec[si].w++;}
+  });
+  var marks=Math.round((c-w*NEG)*100)/100;
+  RES={c:c,w:w,u:u,marks:marks,used:used,sec:sec};
+  $("test").classList.add("hide");$("result").classList.remove("hide");window.scrollTo(0,0);
+  $("resWho").textContent=userName+(auto?"  (time over, auto-submitted)":"");
+  var st=$("stats");st.innerHTML="";
+  [["Score",marks+" / "+MAX_MARKS],["Correct",c],["Wrong",w],["Unattempted",u],["Accuracy",(c+w?Math.round(c/(c+w)*100):0)+"%"],["Time used",fmtT(used)]].forEach(function(x){
+    var d=el("div","stat");d.appendChild(el("b",null,String(x[1])));d.appendChild(el("span","mut small",x[0]));st.appendChild(d);
+  });
+  var t="<tr><th>Section</th><th>Correct</th><th>Wrong</th><th>Skipped</th><th>Marks</th></tr>";
+  SECTIONS.forEach(function(s,i){var x=sec[i];t+="<tr><td>"+s.name+"</td><td>"+x.c+"</td><td>"+x.w+"</td><td>"+x.u+"</td><td>"+(Math.round((x.c-x.w*NEG)*100)/100)+" / "+x.n+"</td></tr>";});
+  $("secTable").innerHTML=t;
+  drawReview("all");postScore();
+}
+function postScore(){
+  var note=$("submitNote");note.textContent="Posting your score to the leaderboard...";
+  var extra="&action=submit&name="+encodeURIComponent(userName)+"&marks="+RES.marks+"&correct="+RES.c+"&wrong="+RES.w+"&time="+RES.used;
+  lbFetch(extra).then(function(d){
+    if(!d.ok){note.textContent="Could not post the score: "+(d.error||"unknown error");renderLB($("resLB"),d);return;}
+    if(d.note==="added")note.textContent="Your score has been added to the leaderboard.";
+    else if(d.note==="already")note.textContent="A score from this device is already on the leaderboard, so this attempt was not posted again.";
+    else if(d.note==="rejected")note.textContent="The leaderboard rejected this score (name or marks out of range).";
+    else note.textContent="Leaderboard updated.";
+    renderLB($("resLB"),d);
+  }).catch(function(){note.textContent="Could not reach the leaderboard. Check your internet connection and press Refresh.";});
+}
+$("refreshLB").onclick=function(){loadLB($("resLB"));};
+
+function drawReview(filter){
+  var tb=$("revTabs");tb.innerHTML="";
+  [["all","All"],["wrong","Wrong"],["right","Correct"],["skip","Unattempted"]].forEach(function(f){
+    var b=el("button","tab"+(f[0]===filter?" on":""),f[1]);b.onclick=function(){drawReview(f[0]);};tb.appendChild(b);
+  });
+  var L=$("revList");L.innerHTML="";
+  paper.forEach(function(p,i){
+    var st=ans[i]<0?"u":(ans[i]===p.ans?"c":"w");
+    if(filter==="wrong"&&st!=="w")return;if(filter==="right"&&st!=="c")return;if(filter==="skip"&&st!=="u")return;
+    var q=p.q,d=el("div","rev "+st);
+    d.appendChild(el("div","mut small","Q"+(i+1)+"  -  "+SECTIONS[secIdx(q.sec)].short+"  -  "+q.chap+"  -  "+TYPE_LABEL[q.type]));
+    if(q.pass){d.appendChild(el("div","passage",q.pass));}
+    var qt=el("div","qtext",q.text);qt.style.fontSize="1rem";d.appendChild(qt);
+    p.order.forEach(function(oi,k){
+      var cls="ro"+(k===p.ans?" good":(k===ans[i]?" mine":""));
+      var tag=k===p.ans?"  (correct)":(k===ans[i]?"  (your answer)":"");
+      d.appendChild(el("div",cls,"ABCD"[k]+". "+q.opts[oi]+tag));
+    });
+    if(q.exp)d.appendChild(el("div","exp","Explanation: "+q.exp));
+    L.appendChild(d);
+  });
+  if(!L.children.length)L.appendChild(el("div","mut","Nothing to show here."));
+}
+</script>
+</body>
+</html>
